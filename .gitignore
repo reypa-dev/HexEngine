@@ -1,0 +1,42 @@
+# Zig / Project
+zig-out/
+zig-cache/
+.zig-cache/
+*.exe
+*.out
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.test
+build/
+dist/
+tmp/
+temp/
+.cache/
+*.log
+llvm-*.src/
+svmbuild/
+env
+.env
+
+# Text Editors
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.Session.vim
+.nvimlog
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
