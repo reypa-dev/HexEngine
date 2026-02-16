@@ -1,21 +1,13 @@
-const rl = @import("raylib");
+const std = @import("std");
+
+// Custom Modules
+const app = @import("app.zig");
 
 pub fn main() !void {
-    const screenWidth = 800;
-    const screenHeight = 450;
+    // General Purpose Allocator
+    var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+    defer gpa.deinit();
+    const allocator = gpa.allocator();
 
-    rl.initWindow(screenWidth, screenHeight, "raylib-zig [core] example - basic window");
-    defer rl.closeWindow();
-
-    rl.setTargetFPS(60);
-
-    // Main game loop
-    while (!rl.windowShouldClose()) {
-        rl.beginDrawing();
-        defer rl.endDrawing();
-
-        rl.clearBackground(.white);
-
-        rl.drawText("Congrats! You created your first window!", 190, 200, 20, .light_gray);
-    }
+    try app.run(allocator, 800, 800);
 }
